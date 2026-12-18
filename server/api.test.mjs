@@ -1,0 +1,47 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm,readdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createServer} from 'node:http';
+import {handleApi} from './api.mjs';
+
+test('envio, validação, privacidade, moderação e cadastro opcional',async t=>{
+  const base=await mkdtemp(join(tmpdir(),'neuro-api-'));
+  const server=createServer((req,res)=>void handleApi(req,res));
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+  const endpoint='http://127.0.0.1:'+server.address().port;
+  t.after(async()=>{await new Promise(resolve=>server.close(resolve));await rm(base,{recursive:true,force:true});});
+  const api=(path,options)=>fetch(endpoint+path,options);
+  delete process.env.NG_DATA_DIR;
+  assert.equal((await api('/api/ideas')).status,503);
+  process.env.NG_DATA_DIR=base;
+  process.env.NG_MOD_TOKEN='local-test-key-only-readable-for-this-test';
+  const idea=(age,kind='image/png',head='89504e470d0a1a0a')=>{
+    const form=new FormData();
+    for(const [k,v] of Object.entries({title:'Mundo dos testes',body:'Um jogo em que as árvores se comunicam.',alias:'Fictício',fullName:'Nome Teste Privado',email:'pessoa@example.test',age,consent:'true'}))form.append(k,v);
+    form.append('attachment',new Blob([Buffer.from(head,'hex')],{type:kind}),'teste.png');
+    return {method:'POST',body:form};
+  };
+  assert.equal((await api('/api/ideas',idea('17'))).status,400);
+  assert.equal((await api('/api/ideas',idea('24','image/png','255044462d'))).status,415);
+  const received=await api('/api/ideas',idea('24'));
+  assert.equal(received.status,202);
+  const {id}=await received.json();
+  assert.deepEqual(await (await api('/api/ideas')).json(),{ideas:[]});
+  assert.equal((await api('/api/attachments/'+id)).status,404);
+  assert.equal((await api('/api/admin/ideas')).status,401);
+  const headers={authorization:'Bearer '+process.env.NG_MOD_TOKEN};
+  assert.equal((await api('/api/admin/ideas/'+id+'/approve',{method:'POST',headers})).status,200);
+  const {ideas:[post]}=await (await api('/api/ideas')).json();
+  assert.deepEqual(Object.keys(post).sort(),['alias','body','id','publishedAt','title']);
+  assert.equal(post.alias,'Fictício');
+  const subscribe=(consent,origin)=>({method:'POST',headers:{'content-type':'application/json',...(origin?{origin}:{})},body:JSON.stringify({email:'leitor@example.test',consent})});
+  assert.equal((await api('/api/newsletter',subscribe(false))).status,400);
+  assert.equal((await api('/api/newsletter',subscribe(true,'https://elsewhere.invalid'))).status,403);
+  assert.equal((await api('/api/newsletter',subscribe(true))).status,202);
+  assert.equal((await api('/api/newsletter',subscribe(true))).status,202);
+  assert.equal((await readdir(join(base,'newsletter'))).length,1);
+  assert.equal((await api('/api/admin/ideas/'+id+'/reject',{method:'POST',headers})).status,200);
+  assert.deepEqual(await (await api('/api/ideas')).json(),{ideas:[]});
+});
