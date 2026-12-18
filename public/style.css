@@ -133,3 +133,4 @@ dialog .micro{margin-top:.75rem}
 #enviar,#mural {scroll-margin-top:6.5rem}
 .community-intro .actions {margin-top:1.4rem;flex-wrap:wrap}
 @media(max-width:480px){.community-intro .actions a{width:100%;justify-content:center}.news-masthead{gap:.4rem}.studio-intro{gap:1.4rem}}
+.cta-icon {flex:none;vertical-align:middle;margin-left:.3em}
