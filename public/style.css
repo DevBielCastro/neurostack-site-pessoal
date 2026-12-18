@@ -116,3 +116,20 @@ dialog .micro{margin-top:.75rem}
 .adventure-art img{object-position:60% 49%}
 .home-hero::before{background:linear-gradient(90deg,#080f18f7 0%,#090f19bb 35%,#090f1920 73%,transparent),linear-gradient(0deg,#0c1018 2%,#0c10185c 30%,transparent 63%)}
 @media(max-width:640px){.adventure-art img{height:74%;object-position:center 30%}.home-hero::before{background:linear-gradient(0deg,#0c1018 16%,#0c1018f5 35%,#0c1018bb 52%,#0c101817 87%)}}
+
+/* Artboards sized for each placement, without stretching the approved mark. */
+.brand-header img,.brand-footer img {display:block;width:clamp(148px,17vw,184px);height:auto;object-fit:contain;border-radius:0}
+.brand-footer img {width:160px}
+.studio-mark {margin:0;min-height:0;overflow:hidden;border-radius:2px;box-shadow:0 14px 48px rgb(0 0 0 / 25%)}
+.studio-mark img {display:block;width:100%;max-width:none;height:auto}
+.news-intro {background:radial-gradient(ellipse at 95% 0%,rgb(106 232 204 / 9%),transparent 65%)}
+.news-masthead {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:1.15rem}
+.news-masthead h2 {font-size:clamp(1.55rem,4vw,2.5rem);margin:0}
+.news-masthead span {font-size:.85rem;color:var(--dim)}
+.news-empty {padding:clamp(1.4rem,4vw,3.3rem);border:1px solid var(--border);border-left:3px solid var(--lime);background:linear-gradient(120deg,#142126,#121923)}
+.news-empty h3 {font-size:clamp(1.8rem,5vw,3.4rem);margin:0;color:var(--txt)}
+.news-empty p:last-child {margin: .65rem 0 0}
+.news-home h3 {font-size:clamp(1.35rem,3vw,2.1rem)}
+#enviar,#mural {scroll-margin-top:6.5rem}
+.community-intro .actions {margin-top:1.4rem;flex-wrap:wrap}
+@media(max-width:480px){.community-intro .actions a{width:100%;justify-content:center}.news-masthead{gap:.4rem}.studio-intro{gap:1.4rem}}

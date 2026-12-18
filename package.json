@@ -10,5 +10,8 @@
     "start": "node start.mjs",
     "test": "node --test",
     "build": "node scripts/build-public.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.3.0"
   }
 }
