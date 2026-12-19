@@ -6,7 +6,11 @@
   "trailingSlash": true,
   "redirects": [{"source":"/noticias/bem-vindos/","destination":"/noticias/","permanent":false}],
   "headers": [
+    {"source":"/downloads/ruptura/Ruptura-Windows-2.0.exe","headers":[{"key":"Content-Disposition","value":"attachment; filename=Ruptura-Windows-2.0.exe"},{"key":"Content-Type","value":"application/octet-stream"}]},
+    {"source":"/downloads/ruptura/Ruptura-Android-2.1.apk","headers":[{"key":"Content-Disposition","value":"attachment; filename=Ruptura-Android-2.1.apk"},{"key":"Content-Type","value":"application/vnd.android.package-archive"}]},
     {"source": "/(.*)", "headers": [
+    {"source":"/downloads/ruptura/Ruptura-Windows-2.0.exe","headers":[{"key":"Content-Disposition","value":"attachment; filename=Ruptura-Windows-2.0.exe"},{"key":"Content-Type","value":"application/octet-stream"}]},
+    {"source":"/downloads/ruptura/Ruptura-Android-2.1.apk","headers":[{"key":"Content-Disposition","value":"attachment; filename=Ruptura-Android-2.1.apk"},{"key":"Content-Type","value":"application/vnd.android.package-archive"}]},
       {"key": "X-Content-Type-Options", "value": "nosniff"},
       {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
       {"key": "X-Frame-Options", "value": "DENY"},

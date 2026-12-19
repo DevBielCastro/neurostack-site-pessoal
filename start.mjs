@@ -12,7 +12,7 @@ const mimes = {
   '.mjs':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.json':'application/json; charset=utf-8', '.webp':'image/webp', '.png':'image/png',
   '.svg':'image/svg+xml', '.ico':'image/x-icon', '.jpg':'image/jpeg', '.txt':'text/plain; charset=utf-8',
-  '.woff2':'font/woff2', '.xml':'application/xml; charset=utf-8'
+  '.exe':'application/octet-stream', '.apk':'application/vnd.android.package-archive', '.woff2':'font/woff2', '.xml':'application/xml; charset=utf-8'
 };
 const within = (base, candidate) => candidate.startsWith(base + path.sep);
 const pageHeaders = {
@@ -55,6 +55,7 @@ export const server = createServer(async (req,res) => {
     if(!info?.isFile() || !type) return plain(res,404,'Página não encontrada.');
     const resolved=await realpath(file);
     if(!within(root,resolved)) return plain(res,404,'Página não encontrada.');
+    if(/^\/downloads\/ruptura\/Ruptura-(Windows|Android)-[\d.]+\.(exe|apk)$/.test(pathname)) res.setHeader('Content-Disposition','attachment; filename='+path.basename(file));
     res.writeHead(200,{'Content-Type':type,'Content-Length':info.size,'Cache-Control':'no-cache'});
     if(req.method==='HEAD') return res.end();
     createReadStream(resolved).on('error',()=>res.destroy()).pipe(res);
