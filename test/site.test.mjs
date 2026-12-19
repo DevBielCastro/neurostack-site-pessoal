@@ -13,7 +13,7 @@ test('páginas, recursos, mural e política de exposição pela entrada HTTP',as
   await once(server,'listening');
   t.after(async()=>{await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));await rm(dir,{recursive:true,force:true});});
   const base='http://127.0.0.1:'+server.address().port;
-  const pages=['/','/sobre/','/noticias/','/jogos/','/prototipos/','/ideias/','/privacidade/'];
+  const pages=['/','/sobre/','/noticias/','/noticias/ruptura-estreia/','/jogos/','/prototipos/','/ideias/','/privacidade/'];
   for(const route of pages){
     const res=await fetch(base+route);
     assert.equal(res.status,200,route);
