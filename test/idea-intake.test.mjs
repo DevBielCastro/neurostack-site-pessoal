@@ -5,7 +5,7 @@ import {acceptIdea,ideaIntakeEnabled,allowedOrigin} from '../server/idea-intake.
 
 function specimen(){
   const f=new FormData();
-  for(const [k,v] of Object.entries({fullName:'Pessoa de Teste',age:'25',alias:'Jogador 17',email:'pessoa@example.test',title:'Pontes móveis',body:'Um jogo de plataformas com pontes móveis e puzzle.',consent:'true'}))f.set(k,v);
+  for(const [k,v] of Object.entries({fullName:'Pessoa de Teste',submissionBy:'self',alias:'Jogador 17',email:'pessoa@example.test',title:'Pontes móveis',body:'Um jogo de plataformas com pontes móveis e puzzle.',consent:'true'}))f.set(k,v);
   return f;
 }
 async function request(form, overrides={}){
@@ -31,10 +31,10 @@ test('proposta com PDF válido fica em um registro privado, sem retornar dados d
   assert.equal(item.attachments[0].extension,'pdf');
   assert.ok(!JSON.stringify(item).includes('arquivo-com-nome-pessoal'));
 });
-test('não salva origem externa, menor, envio repetido, robô ou anexo inválido',async()=>{
+test('não salva origem externa, tipo de envio inválido, campos repetidos, robô ou anexo inválido',async()=>{
   const throws=async()=>assert.fail('Não deve gravar');
   await assert.rejects(acceptIdea(await request(specimen(),{origin:'https://externo.test'}),{enabled:true,write:throws}),{status:403});
-  for(const [key,value,status] of [['age','17',400],['title','duplicado',400],['website','bot',400],['attachment',new Blob(['invalido'],{type:'image/png'}),415]]){
+  for(const [key,value,status] of [['submissionBy','invalid',400],['consent','false',400],['title','duplicado',400],['website','bot',400],['attachment',new Blob(['invalido'],{type:'image/png'}),415]]){
     const f=specimen();
     if(key==='title')f.append(key,value);
     else f.set(key,value);

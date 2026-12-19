@@ -10,7 +10,7 @@ const types = new Map([
   ['image/jpeg', [Buffer.from('ffd8ff','hex'), 'jpg']],
   ['application/pdf', [Buffer.from('%PDF-'), 'pdf']],
 ]);
-const fields = new Set(['fullName','email','age','alias','title','body','consent','attachment','website']);
+const fields = new Set(['fullName','email','submissionBy','alias','title','body','consent','attachment','website']);
 const validation = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
 const textField = (form,key,min,max) => {
   const value = form.get(key);
@@ -46,13 +46,14 @@ export async function acceptIdea(req,{enabled,write,origin=allowedOrigin}) {
     used.add(key);
   }
   if (form.get('website')) throw reject(400,'Não foi possível validar o envio.');
-  const age = Number(textField(form,'age',2,3));
-  if (!Number.isInteger(age) || age < 18 || age > 120 || form.get('consent') !== 'true') throw reject(400,'Confirme que tem 18 anos ou mais e que aceita as condições.');
+  const submissionBy = form.get('submissionBy');
+  if (submissionBy !== 'self' && submissionBy !== 'guardian') throw reject(400,'Informe quem está enviando a ideia.');
+  if (form.get('consent') !== 'true') throw reject(400,'Confirme a autorização para avaliação e contato.');
   const email = textField(form,'email',5,254);
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/u.test(email)) throw reject(400,'Informe um e-mail válido.');
   const id = randomUUID();
-  const record = {id,status:'pending',receivedAt:new Date().toISOString(),noticeVersion:'2026-12-19-v2',
-    name:textField(form,'fullName',3,120), email, age, alias:textField(form,'alias',2,40),
+  const record = {id,status:'pending',receivedAt:new Date().toISOString(),noticeVersion:'2026-12-19-v3',
+    name:textField(form,'fullName',3,120), email, submissionBy, alias:textField(form,'alias',2,40),
     title:textField(form,'title',3,100),body:textField(form,'body',20,3000),consent:true};
   const files = form.getAll('attachment');
   if (files.length > 3) throw reject(413,'Envie até 3 arquivos, com no máximo 2 MB no total.');

@@ -20,7 +20,7 @@ test('POST real: texto, imagem e documentos seguem para caixa fixa; falha não c
   const path='http://127.0.0.1:'+server.address().port+'/api/ideas';
   const form=()=>{
     const data=new FormData();
-    for(const [k,v] of Object.entries({fullName:'Pessoa de Teste',email:'author@example.test',age:'25',alias:'Artista',title:'Cidade no céu',body:'Jogador constrói pontes <nos ares>.',consent:'true'})) data.set(k,v);
+    for(const [k,v] of Object.entries({fullName:'Pessoa de Teste',email:'author@example.test',submissionBy:'self',alias:'Artista',title:'Cidade no céu',body:'Jogador constrói pontes <nos ares>.',consent:'true'})) data.set(k,v);
     return data;
   };
   const submit=(data)=>realFetch(path,{method:'POST',headers:{origin:'https://www.neurostack.com.br'},body:data});
@@ -45,6 +45,15 @@ test('POST real: texto, imagem e documentos seguem para caixa fixa; falha não c
     for(let i=0;i<4;i++) invalid.append('attachment',new Blob(['ok'],{type:'text/plain'}),'item.txt');
     assert.equal((await submit(invalid)).status,413);
     assert.equal(sent.length,2);
+    const guardian=form();
+    guardian.set('submissionBy','guardian');
+    guardian.set('fullName','Pessoa Responsavel Teste');
+    guardian.set('alias','Artista Jovem');
+    assert.equal((await submit(guardian)).status,202);
+    assert.equal(sent[2].subject,'Ideia de jogo do Artista Jovem');
+    assert.match(sent[2].textContent,/responsável legal/);
+    assert.match(sent[2].textContent,/Pessoa Responsavel Teste/);
+    assert.doesNotMatch(sent[2].textContent,/Idade:/);
     providerOk=false;
     assert.equal((await submit(form())).status,503);
   } finally {
