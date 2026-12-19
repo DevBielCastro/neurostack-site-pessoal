@@ -13,10 +13,10 @@ async function request(form, overrides={}){
   const bytes=Buffer.from(await native.arrayBuffer());
   return Object.assign(Readable.from([bytes]),{method:'POST',headers:{origin:allowedOrigin,'sec-fetch-site':'same-origin','content-type':native.headers.get('content-type'),'content-length':String(bytes.length),...overrides}});
 }
-test('configuração fechada por padrão; armazenamento e ativação são obrigatórios',async()=>{
+test('configuração fechada por padrão; remetente, chave e ativação são obrigatórios',async()=>{
   assert.equal(ideaIntakeEnabled({NG_IDEAS_ENABLED:'true'}),false);
-  assert.equal(ideaIntakeEnabled({BLOB_READ_WRITE_TOKEN:'mock'}),false);
-  assert.equal(ideaIntakeEnabled({NG_IDEAS_ENABLED:'true',BLOB_READ_WRITE_TOKEN:'mock'}),true);
+  assert.equal(ideaIntakeEnabled({BREVO_IDEAS_API_KEY:'mock'}),false);
+  assert.equal(ideaIntakeEnabled({NG_IDEAS_ENABLED:'true',BREVO_IDEAS_API_KEY:'mock',BREVO_IDEAS_SENDER:'contato@neurostack.com.br'}),true);
   await assert.rejects(acceptIdea(await request(specimen()),{enabled:false}),{status:503});
 });
 test('proposta com PDF válido fica em um registro privado, sem retornar dados do autor',async()=>{
@@ -28,7 +28,7 @@ test('proposta com PDF válido fica em um registro privado, sem retornar dados d
   assert.equal(path,'ideas/pending/'+result.id+'.json');
   assert.equal(item.status,'pending');
   assert.equal(item.email,'pessoa@example.test');
-  assert.equal(item.attachment.extension,'pdf');
+  assert.equal(item.attachments[0].extension,'pdf');
   assert.ok(!JSON.stringify(item).includes('arquivo-com-nome-pessoal'));
 });
 test('não salva origem externa, menor, envio repetido, robô ou anexo inválido',async()=>{
