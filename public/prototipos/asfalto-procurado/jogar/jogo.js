@@ -55,7 +55,7 @@ const SKEY='asfaltoProcurado.v1';
 let save={money:20000,car:2,cfg:{}};
 try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&typeof s.money==='number')save=Object.assign(save,s);}catch(e){}
 const persist=()=>{try{localStorage.setItem(SKEY,JSON.stringify(save))}catch(e){}};
-const Q=()=>save.q??2;
+const Q=()=>save.q??(matchMedia('(pointer:coarse)').matches?0:2);
 const cfgOf=i=>{const d=CARS[i],c=save.cfg[d.id]||(save.cfg[d.id]={c:0,rim:0,sp:d.spoiler,neon:0,st:d.st,stage:0,owned:0});if(c.liv===undefined){c.liv=d.lv[0];c.lc=d.lv[1];c.kit=1;}return c;};
 const carOpts=(i,c)=>{const d=CARS[i];return{paint:d.colors[c.c][1],rim:RIMS[c.rim][1],sp:c.sp,neon:NEON[c.neon][1],stripe:STRIPES[c.st][1],liv:c.liv,lc:LACC[c.lc][1],kit:c.kit,hd:!c.cl,num:d.lv[2],ls:d.id.length*977+c.liv*31+c.lc*7+c.c*3};};
 window.claude?.hot?.snapshot?.(()=>({save}));
