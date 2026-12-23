@@ -1,0 +1,1 @@
+addEventListener('error',function(e){var b=document.getElementById('err');b.classList.remove('hide');b.textContent='Erro no jogo (recarregue a página): '+(e.message||e)+(e.lineno?' · linha '+e.lineno:'');});

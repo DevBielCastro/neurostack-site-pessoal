@@ -28,3 +28,9 @@
 .rupture-platforms summary{min-height:44px;cursor:pointer;display:list-item;padding:.55rem 0}
 .rupture-feedback{margin-top:1.5rem}
 @media(max-width:650px){.rupture-crumb span{display:none}.rupture-play,.rupture-platforms{grid-template-columns:1fr}.rupture-hero{min-height:32rem}.rupture-hero>img,.rupture-card>img{object-position:56% center}.rupture-hero::before,.rupture-card::before{background:linear-gradient(0deg,#110f1e 6%,#110f1ee8 30%,#110f1e2b 75%)}.rupture-strip{gap:.5rem 1.2rem}}
+.rupture-card+.rupture-card{margin-top:1.25rem}
+.asphalt h1,.asphalt h3{font-size:clamp(2.6rem,8.4vw,6rem)}
+.asphalt>img{object-position:62% 40%}
+.asphalt-update{padding:clamp(1.2rem,3vw,2.4rem);margin-bottom:clamp(3rem,7vw,5rem);border:1px solid #545061;border-left:4px solid #ffc794;border-radius:12px;background:#1b1822}
+.asphalt-update h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+.asphalt-update li{margin:.4rem 0}

@@ -12,7 +12,7 @@ const mimes = {
   '.mjs':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.json':'application/json; charset=utf-8', '.webp':'image/webp', '.png':'image/png',
   '.svg':'image/svg+xml', '.ico':'image/x-icon', '.jpg':'image/jpeg', '.txt':'text/plain; charset=utf-8',
-  '.exe':'application/octet-stream', '.apk':'application/vnd.android.package-archive', '.woff2':'font/woff2', '.xml':'application/xml; charset=utf-8'
+  '.exe':'application/octet-stream', '.apk':'application/vnd.android.package-archive', '.woff2':'font/woff2', '.xml':'application/xml; charset=utf-8', '.amdl':'application/octet-stream'
 };
 const within = (base, candidate) => candidate.startsWith(base + path.sep);
 const pageHeaders = {
@@ -21,6 +21,9 @@ const pageHeaders = {
   'X-Frame-Options':'DENY',
   'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
 };
+// A versão jogável carrega o motor 3D e as fontes de fora; só ela tem esta política.
+const gamePath='/prototipos/asfalto-procurado/jogar/';
+const gamePolicy="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 const plain = (res, code, text) => {
   res.writeHead(code,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'});
   return res.end(text);
@@ -29,6 +32,7 @@ export const server = createServer(async (req,res) => {
   for(const [k,v] of Object.entries(pageHeaders)) res.setHeader(k,v);
   try {
     const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    if(pathname.startsWith(gamePath)) res.setHeader('Content-Security-Policy',gamePolicy);
     if(pathname.startsWith('/api/')) {
       res.setHeader('Cache-Control','no-store');
       if(await handleApi(req,res)) return;
@@ -55,7 +59,7 @@ export const server = createServer(async (req,res) => {
     if(!info?.isFile() || !type) return plain(res,404,'Página não encontrada.');
     const resolved=await realpath(file);
     if(!within(root,resolved)) return plain(res,404,'Página não encontrada.');
-    if(/^\/downloads\/ruptura\/Ruptura-(Windows|Android)-[\d.]+\.(exe|apk)$/.test(pathname)) res.setHeader('Content-Disposition','attachment; filename='+path.basename(file));
+    if(/^\/downloads\/(ruptura\/Ruptura|asfalto-procurado\/Asfalto-Procurado)-(Windows|Android)-[\d.]+\.(exe|apk)$/.test(pathname)) res.setHeader('Content-Disposition','attachment; filename='+path.basename(file));
     res.writeHead(200,{'Content-Type':type,'Content-Length':info.size,'Cache-Control':'no-cache'});
     if(req.method==='HEAD') return res.end();
     createReadStream(resolved).on('error',()=>res.destroy()).pipe(res);
