@@ -23,8 +23,25 @@ test('Maré Brava: notícia, card, página e download', async () => {
     const blob = Buffer.from(await file.arrayBuffer());
     assert.equal(blob.length, 22644840);
     assert.equal(createHash('sha256').update(blob).digest('hex'), '6e7655f61ae065fb4cb5b223dd2ee565ddb8de37e71b2df9ddf4a80acbb5c715');
+    const apk = '/downloads/mare-brava/Mare-Brava-Android-0.3.apk';
+    assert.ok(html.includes('href="' + apk + '" download'));
+    const app = await fetch(origin + apk);
+    assert.equal(app.headers.get('content-type'), 'application/vnd.android.package-archive');
+    assert.equal(app.headers.get('content-disposition'), 'attachment; filename=Mare-Brava-Android-0.3.apk');
+    const pack = Buffer.from(await app.arrayBuffer());
+    assert.equal(pack.length, 9819668);
+    assert.equal(createHash('sha256').update(pack).digest('hex'), 'c4ea9ff52c9f15b4ef27315c00107002f2e14c1149f638784e2dc45f4dbd9cd6');
+    const base = '/prototipos/mare-brava/jogar/';
+    assert.ok(html.includes('href="' + base + '"'));
+    const play = await fetch(origin + base);
+    assert.equal(play.status, 200);
+    assert.match(play.headers.get('content-security-policy'), /script-src 'self'; style-src 'self' 'unsafe-inline'/);
+    assert.doesNotMatch(await play.text(), /<script>/);
+    for (const asset of ['jogo.js', 'toque.js', 'dados.js', 'fontes.css'])
+      assert.equal((await fetch(origin + base + asset, {method: 'HEAD'})).status, 200, asset);
     const rules = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8')).headers;
-    assert.ok(rules.some(r => r.source === route));
+    assert.ok(rules.some(r => r.source === route) && rules.some(r => r.source === apk));
+    assert.equal(rules.find(r => r.source === base + '(.*)').headers.find(x => x.key === 'Content-Security-Policy').value, play.headers.get('content-security-policy'));
   } finally {
     await new Promise(resolve => server.close(resolve));
   }

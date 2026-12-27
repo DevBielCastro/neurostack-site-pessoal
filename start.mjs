@@ -24,6 +24,8 @@ const pageHeaders = {
 // A versão jogável carrega o motor 3D e as fontes de fora; só ela tem esta política.
 const gamePath='/prototipos/asfalto-procurado/jogar/';
 const gamePolicy="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+const marePath='/prototipos/mare-brava/jogar/';
+const marePolicy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 const plain = (res, code, text) => {
   res.writeHead(code,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'});
   return res.end(text);
@@ -33,6 +35,7 @@ export const server = createServer(async (req,res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     if(pathname.startsWith(gamePath)) res.setHeader('Content-Security-Policy',gamePolicy);
+    if(pathname.startsWith(marePath)) res.setHeader('Content-Security-Policy',marePolicy);
     if(pathname.startsWith('/api/')) {
       res.setHeader('Cache-Control','no-store');
       if(await handleApi(req,res)) return;

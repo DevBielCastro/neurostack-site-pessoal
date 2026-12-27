@@ -52,6 +52,40 @@
       ]
     },
     {
+      "source": "/downloads/mare-brava/Mare-Brava-Android-0.3.apk",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=Mare-Brava-Android-0.3.apk"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        }
+      ]
+    },
+    {
+      "source": "/prototipos/mare-brava/jogar/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
       "source": "/downloads/mare-brava/Mare-Brava-Windows-0.2.zip",
       "headers": [
         {
@@ -65,7 +99,7 @@
       ]
     },
     {
-      "source": "/((?!prototipos/asfalto-procurado/jogar/).*)",
+      "source": "/((?!prototipos/asfalto-procurado/jogar/|prototipos/mare-brava/jogar/).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
