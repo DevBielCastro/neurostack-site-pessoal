@@ -34,3 +34,5 @@
 .asphalt-update{padding:clamp(1.2rem,3vw,2.4rem);margin-bottom:clamp(3rem,7vw,5rem);border:1px solid #545061;border-left:4px solid #ffc794;border-radius:12px;background:#1b1822}
 .asphalt-update h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
 .asphalt-update li{margin:.4rem 0}
+.mare>img{object-position:78% 50%}
+@media(max-width:650px){.mare>img{object-position:80% 50%}}

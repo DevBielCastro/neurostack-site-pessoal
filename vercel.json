@@ -52,6 +52,19 @@
       ]
     },
     {
+      "source": "/downloads/mare-brava/Mare-Brava-Windows-0.2.zip",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=Mare-Brava-Windows-0.2.zip"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/zip"
+        }
+      ]
+    },
+    {
       "source": "/((?!prototipos/asfalto-procurado/jogar/).*)",
       "headers": [
         {
