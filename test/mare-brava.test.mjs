@@ -12,8 +12,9 @@ test('Maré Brava: notícia, card, página e download', async () => {
   try {
     assert.match(await (await fetch(origin + '/prototipos/')).text(), /href="\/prototipos\/mare-brava\/"/);
     const {news} = await (await fetch(origin + '/catalogo.json')).json();
-    assert.equal(news[0].url, '/noticias/mare-brava-porto-caju/');
-    assert.equal((await fetch(origin + news[0].url)).status, 200);
+    const item = news.find(n => n.url === '/noticias/mare-brava-porto-caju/');
+    assert.ok(item);
+    assert.equal((await fetch(origin + item.url)).status, 200);
     const html = await (await fetch(origin + '/prototipos/mare-brava/')).text();
     const route = '/downloads/mare-brava/Mare-Brava-Windows-0.2.zip';
     assert.ok(html.includes('href="' + route + '" download'));

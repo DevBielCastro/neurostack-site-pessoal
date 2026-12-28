@@ -36,3 +36,5 @@
 .asphalt-update li{margin:.4rem 0}
 .mare>img{object-position:78% 50%}
 @media(max-width:650px){.mare>img{object-position:80% 50%}}
+.doomsday>img{object-position:60% 14%}
+@media(max-width:650px){.doomsday>img{object-position:70% 20%}}
