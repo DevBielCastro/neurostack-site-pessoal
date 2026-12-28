@@ -9,6 +9,11 @@
       "source": "/noticias/bem-vindos/",
       "destination": "/noticias/",
       "permanent": false
+    },
+    {
+      "source": "/downloads/doomsday/Doomsday-Windows-1.0.zip",
+      "destination": "/downloads/doomsday/Doomsday-Windows-1.1.zip",
+      "permanent": false
     }
   ],
   "headers": [
@@ -86,15 +91,28 @@
       ]
     },
     {
-      "source": "/downloads/doomsday/Doomsday-Windows-1.0.zip",
+      "source": "/downloads/doomsday/Doomsday-Windows-1.1.zip",
       "headers": [
         {
           "key": "Content-Disposition",
-          "value": "attachment; filename=Doomsday-Windows-1.0.zip"
+          "value": "attachment; filename=Doomsday-Windows-1.1.zip"
         },
         {
           "key": "Content-Type",
           "value": "application/zip"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/doomsday/Doomsday-Android-1.1.apk",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=Doomsday-Android-1.1.apk"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
         }
       ]
     },
